@@ -5,8 +5,8 @@ JAVA  = java
 SRC   = src
 BIN   = build
 MAIN  = factoriel
-PKG_PATH = Récursivité/Appels/src# chemin dossier (avec /)
-MAIN_PKG = Récursivité.Appels.src# nom du package Java (avec .)
+PKG_PATH = Appels/src# chemin dossier (avec /)
+MAIN_PKG = appels.src# nom du package Java (avec .)
 
 arg = $1
 
