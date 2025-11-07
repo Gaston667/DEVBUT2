@@ -1,0 +1,7 @@
+@startuml
+class Station
+
+class Liaison ---> "customer\n1" Station
+
+
+@enduml
