@@ -1,3 +1,6 @@
+import java.util.Queue;
+import java.util.ArrayDeque;
+
 public class AppFusion {
     public static void main(String[] args) {
         // Vérifie qu'au moins un paramètre a été donné
@@ -6,9 +9,22 @@ public class AppFusion {
             return;
         }
 
-        // Création de l'objet Fusion avec les arguments
-        Fusion f = new Fusion(args);
+        // Création d'une file de Doubles
+        Queue<Double> file = new ArrayDeque<>();
         
-        System.out.println(f.getFILE());
+        // Conversion des arguments en Double et ajout dans la file
+        for (String arg : args) {
+            try {
+                file.offer(Double.parseDouble(arg));
+            } catch (NumberFormatException e) {
+                System.out.println("Erreur : '" + arg + "' n'est pas un nombre valide.");
+                return;
+            }
+        }
+
+        // Création de l'objet Fusion avec la file
+        Fusion<Double> f = new Fusion<>(file, false); // false pour désactiver l'affichage
+        
+        System.out.println("Résultat trié : " + f.getFILE());
     }
 }

@@ -11,32 +11,42 @@ import java.util.Queue;
     
 */
 
-public class Fusion {
+public class Fusion <T extends Comparable<T>> {
 
-    private Queue<Double> FILE =new ArrayDeque<>();
+    private Queue<T> FILE =new ArrayDeque<>();
+    private boolean verbose = true;
 
-    public Fusion(String[] r){
-        for (String token : r) {
-            this.FILE.offer(Double.parseDouble(token));
-        }
-
-        this.FILE = this.trier(this.FILE, 1);
+    public Fusion(Queue<T> file){
+        this.FILE = this.trier(file, 1);
     }
 
-    // NB:  pour dire aue c'est une liste de File qui contient de des Doubles on utilitse la syntaxe en desous 
-    public List<Queue<Double>> scinder(Queue<Double> file) {
+    public Fusion(Queue<T> file, boolean verbose){
+        this.verbose = verbose;
+        this.FILE = this.trier(file, 1);
+    }
+
+    // NB:  pour dire aue c'est une liste de File qui contient de des types generiques on utilitse la syntaxe en desous 
+    public List<Queue<T>> scinder(Queue<T> file) {
         // Initialisation
-        List<Queue<Double>> res = new ArrayList<>();
-        Queue<Double> file1 = new ArrayDeque<>();
-        Queue<Double> file2 = new ArrayDeque<>();
+        List<Queue<T>> res = new ArrayList<>();
+        Queue<T> file1 = new ArrayDeque<>();
+        Queue<T> file2 = new ArrayDeque<>();
     
         int compteur = 0;
-        int size = file.size();
-        int mid = size / 2;
+        int mid = 0;
+        // je Compte le nombre d'éléments sans utiliser size()
+        Queue<T> temp = new ArrayDeque<>(file);
+        while (!temp.isEmpty()) {
+            temp.poll();
+            mid++;
+        }
+        mid = mid / 2;
+        
+        if(verbose) System.out.println("Scinder en deux à l'index " + mid);
     
         // Répartition des éléments
         while (!file.isEmpty()) {
-            Double token = file.poll(); // je retire le token
+            T token = file.poll(); // je retire le token
             if (compteur < mid) {
                 file1.offer(token); // première moitié
             } else {
@@ -53,21 +63,21 @@ public class Fusion {
     }
     
 
-    public Queue<Double> fusionner(Queue<Double> file1, Queue<Double> file2, int depth) {
+    public Queue<T> fusionner(Queue<T> file1, Queue<T> file2, int depth) {
         // Pour l'affichage visuel de la récursion
         String indent = "    ".repeat(depth);
-        System.out.println(indent + "'''fusion''' de " + file1 + " et " + file2);
+        if(verbose) System.out.println(indent + "'''fusion''' de " + file1 + " et " + file2);
     
         // File résultat
-        Queue<Double> res = new ArrayDeque<>();
+        Queue<T> res = new ArrayDeque<>();
     
         // On prend le premier élément de chaque file (et on le garde en mémoire)
-        Double token1 = file1.poll();
-        Double token2 = file2.poll();
+        T token1 = file1.poll();
+        T token2 = file2.poll();
     
         // Tant qu'il reste des éléments dans les deux files
         while (token1 != null && token2 != null) {
-            if (token1 <= token2) {
+            if (token1.compareTo(token2) <= 0) {
                 res.offer(token1);        // On garde le plus petit
                 token1 = file1.poll();    // On recharge le suivant dans la file1
             } else {
@@ -84,7 +94,7 @@ public class Fusion {
             res.offer(token2);
         }
     
-        // On vide complètement les restes (si une file n’est pas finie)
+        // On vide complètement les restes (si une file n'est pas finie)
         while (!file1.isEmpty()) {
             res.offer(file1.poll());
         }
@@ -92,31 +102,44 @@ public class Fusion {
             res.offer(file2.poll());
         }
     
-        System.out.println(indent + "--> " + res);
+        if(verbose) System.out.println(indent + "--> " + res);
         return res;
     }
     
     
 
-    public Queue<Double> trier(Queue<Double> file, int depth){
+    public Queue<T> trier(Queue<T> file, int depth){
         String indent = "    ".repeat(depth); // indentation selon la profondeur
-        System.out.println(indent + "tri_fusion(" + file + ")");
+        if(verbose) System.out.println(indent + "tri_fusion(" + file + ")");
 
-        // cas de base file de deja triée
-        if(file.size() <= 1){
-            System.out.println(indent + "--> " + file);
+        // CAS DE BASE 1 : File vide
+        T token = file.poll();
+        if(token == null){
+            if(verbose) System.out.println(indent + "--> file vide (cas de base 1)");
             return file;
         }
+        
+        // CAS DE BASE 2 : File avec un seul élément
+        T secondToken = file.poll();
+        if(secondToken == null){
+            // Remettre le premier élément dans la file
+            file.offer(token);
+            if(verbose) System.out.println(indent + "--> file triée avec 1 élément (cas de base 2)");
+            return file;
+        }
+        // Remettre les deux éléments dans la file
+        file.offer(token);
+        file.offer(secondToken);
 
-        Queue<Double> res = new ArrayDeque<>();
-        Queue<Double> file1;
-        Queue<Double> file2;
+        Queue<T> res = new ArrayDeque<>();
+        Queue<T> file1;
+        Queue<T> file2;
 
         // Etape 1:  Je scinde la file en deux sousfile
-        List<Queue<Double>> sousFiles = this.scinder(file);
+        List<Queue<T>> sousFiles = this.scinder(file);
         file1 = sousFiles.get(0);
         file2 = sousFiles.get(1);
-        System.out.println(indent + file1 + " " + file2);
+        if(verbose) System.out.println(indent + file1 + " " + file2);
 
 
         // Etape 2: Je trie recursivement les deux sousfile 
@@ -128,14 +151,14 @@ public class Fusion {
 
         // Etape 3: Je fusionne les deux sousFile triées
         res = fusionner(file1, file2, depth+1);   
-        System.out.println(indent + "--> " + res);
+        if(verbose) System.out.println(indent + "--> " + res);
   
 
         return res;
     }
 
     // getter
-    public Queue<Double> getFILE(){
+    public Queue<T> getFILE(){
         return this.FILE;
     }
 }
