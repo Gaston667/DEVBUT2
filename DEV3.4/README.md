@@ -82,7 +82,7 @@ Pour vérifier ce que git subtree va exporter depuis DEV3.4 :
 
 ### Ajouter le remote professeur :
 
-    git remote add cpoo <URL>
+    git remote add prof <URL>
 
 ### Vérifier les remotes :
 
@@ -90,7 +90,7 @@ Pour vérifier ce que git subtree va exporter depuis DEV3.4 :
 
 ### Pousser uniquement DEV3.4 vers le dépôt professeur :
 
-    git subtree push --prefix=DEV3.4 cpoo main
+    git subtree push --prefix=DEV3.4 prof main
 
 ### Vérifier le contenu extrait par subtree :
 

@@ -1,0 +1,48 @@
+Question 1. On considère le diagramme de séquence système de la Figure 3. Notez que P0 est la
+            parcelle racine du jardin. Donnez un synopsis listant ce que Papé14 a fait sur l’appli. Vous pouvez illustrer
+            le synopsis par un dessin des parcelles.
+
+    Reponse: 
+        Les participants :
+
+            Papé14 : VueJardin c’est l’utilisateur (le jardinier) qui agit sur l’interface.
+
+            P0 : Parcelle principale (racine)
+
+            P1, P2, P3 : sous-parcelles créées au fur et à mesure.
+
+        Les étapes principales (numérotées sur le diagramme):
+
+                synopsis: 
+                
+                    1. Papé14 visione P0 (la parcelle racine du jardin).
+                    2. Il vois que P0 est coupée verticalement.
+                    3-4. Il recupere p1.
+                    5. Il sélectionne P1 comme parcelle visible.
+                    6. Sur P1, il exécute un split (division) P1 se coupe en deux sous-parcelles, P3 et une autre.
+                    7. Il ajoute un légume sur une des sous-parcelles (P3).
+                    8–11. Il suprime la  parcelle p1 et p2
+                    12–13. Le système revient à l’état stable avec les parcelles P0 et P1 visibles.                        
+
+Question 2. Nous disposons du synopsis ci-dessous. Proposez un diagramme de séquence système
+            correspondant à ce synopsis.
+            Si une méthode est nécessaire dans une classe, indiquez sa signature et donnez une brève description
+            de son comportement si le nom n’était pas assez clair.
+
+            Synopsis
+                • Le jardinier Papé14 visionne la parcelle initiale de son jardin.
+                • Il voit que cette parcelle est coupée verticalement en deux sous-parcelles.
+                • Il sélectionne et navigue dans la parcelle droite. Cette parcelle est coupée verticalement
+                    en deux.
+                • Il sélectionne la partie droite et voit qu’elle n’est pas découpée.
+                • Il la partage en 2 verticalement.
+                • Il change d’avis et réunit ces deux parcelles en une seule parcelle.
+                • Il la partage en 2 horizontalement.
+                • Il navigue successivement sur la parcelle initiale.
+                • Il sélectionne la parcelle gauche et voit qu’elle contient de la romaine (une salade).
+                • Il enlève la romaine.
+                • Il ajoute des épinards.
+
+    Reponse: 
+
+
