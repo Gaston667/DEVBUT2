@@ -1,5 +1,3 @@
-import java.util.Queue;
-import java.util.ArrayDeque;
 
 public class AppFusion {
     public static void main(String[] args) {
@@ -10,7 +8,7 @@ public class AppFusion {
         }
 
         // Création d'une file de Doubles
-        Queue<Double> file = new ArrayDeque<>();
+        MaFile<Double> file = new MaFile<>();
         
         // Conversion des arguments en Double et ajout dans la file
         for (String arg : args) {

@@ -1,7 +1,8 @@
-import java.util.ArrayDeque;
+//import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
+//import java.util.Queue;
+//import java.util.Queue;
 
 
 /* 
@@ -13,63 +14,62 @@ import java.util.Queue;
 
 public class Fusion <T extends Comparable<T>> {
 
-    private Queue<T> FILE =new ArrayDeque<>();
+    //private Queue<T> FILE =new ArrayDeque<>();
+    private MaFile<T> FILE =new MaFile<>();
     private boolean verbose = true;
 
-    public Fusion(Queue<T> file){
+    public Fusion(MaFile<T> file){
         this.FILE = this.trier(file, 1);
     }
 
-    public Fusion(Queue<T> file, boolean verbose){
+    public Fusion(MaFile<T> file, boolean verbose){
         this.verbose = verbose;
         this.FILE = this.trier(file, 1);
     }
 
     // NB:  pour dire aue c'est une liste de File qui contient de des types generiques on utilitse la syntaxe en desous 
-    public List<Queue<T>> scinder(Queue<T> file) {
+    public List<MaFile<T>> scinder(MaFile<T> file) {
         // Initialisation
-        List<Queue<T>> res = new ArrayList<>();
-        Queue<T> file1 = new ArrayDeque<>();
-        Queue<T> file2 = new ArrayDeque<>();
-    
-        int compteur = 0;
-        int mid = 0;
-        // je Compte le nombre d'éléments sans utiliser size()
-        Queue<T> temp = new ArrayDeque<>(file);
-        while (!temp.isEmpty()) {
-            temp.poll();
-            mid++;
-        }
-        mid = mid / 2;
-        
-        if(verbose) System.out.println("Scinder en deux à l'index " + mid);
-    
-        // Répartition des éléments
+        List<MaFile<T>> res = new ArrayList<>();
+        MaFile<T> file1 = new MaFile<>();
+        MaFile<T> file2 = new MaFile<>();
+
+        int compteur = 0; // sert à alterner
+
+        // Répartition directe en une seule passe
         while (!file.isEmpty()) {
-            T token = file.poll(); // je retire le token
-            if (compteur < mid) {
-                file1.offer(token); // première moitié
+            T token = file.poll();
+
+            // un sur deux : pair file1, impair 
+            if (compteur % 2 == 0) {
+                file1.offer(token);
             } else {
-                file2.offer(token); // seconde moitié
+                file2.offer(token);
             }
+
             compteur++;
         }
-    
-        // On ajoute les deux files dans la liste résultat
+
+        if (verbose) {
+            System.out.println("Scinder en alternant les éléments (" + compteur + " éléments au total)");
+        }
+
+        // Ajout des deux sous-files dans la liste résultat
         res.add(file1);
         res.add(file2);
-    
+
         return res;
     }
+
     
 
-    public Queue<T> fusionner(Queue<T> file1, Queue<T> file2, int depth) {
+    public MaFile<T> fusionner(MaFile<T> file1, MaFile<T> file2, int depth) {
         // Pour l'affichage visuel de la récursion
         String indent = "    ".repeat(depth);
         if(verbose) System.out.println(indent + "'''fusion''' de " + file1 + " et " + file2);
     
         // File résultat
-        Queue<T> res = new ArrayDeque<>();
+        MaFile<T> res = new MaFile<>();
     
         // On prend le premier élément de chaque file (et on le garde en mémoire)
         T token1 = file1.poll();
@@ -108,7 +108,7 @@ public class Fusion <T extends Comparable<T>> {
     
     
 
-    public Queue<T> trier(Queue<T> file, int depth){
+    public MaFile<T> trier(MaFile<T> file, int depth){
         String indent = "    ".repeat(depth); // indentation selon la profondeur
         if(verbose) System.out.println(indent + "tri_fusion(" + file + ")");
 
@@ -131,12 +131,12 @@ public class Fusion <T extends Comparable<T>> {
         file.offer(token);
         file.offer(secondToken);
 
-        Queue<T> res = new ArrayDeque<>();
-        Queue<T> file1;
-        Queue<T> file2;
+        MaFile<T> res = new MaFile<>();
+        MaFile<T> file1;
+        MaFile<T> file2;
 
         // Etape 1:  Je scinde la file en deux sousfile
-        List<Queue<T>> sousFiles = this.scinder(file);
+        List<MaFile<T>> sousFiles = this.scinder(file);
         file1 = sousFiles.get(0);
         file2 = sousFiles.get(1);
         if(verbose) System.out.println(indent + file1 + " " + file2);
@@ -158,7 +158,7 @@ public class Fusion <T extends Comparable<T>> {
     }
 
     // getter
-    public Queue<T> getFILE(){
+    public MaFile<T> getFILE(){
         return this.FILE;
     }
 }
