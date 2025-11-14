@@ -22,7 +22,11 @@ public class AppFusion {
 
         // Création de l'objet Fusion avec la file
         Fusion<Double> f = new Fusion<>(file, false); // false pour désactiver l'affichage
+        if (f.getFILE()== null) {
+            System.out.println("La file est vide.");
+        } else {
+            System.out.println("Résultat trié : " + f.getFILE());
+        }
         
-        System.out.println("Résultat trié : " + f.getFILE());
     }
 }

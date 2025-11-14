@@ -64,19 +64,22 @@ public class MaFile<T> extends AbstractQueue<T>{
          *     On décrémente la taille de la file.
          */
         T res;
-        if(head.valeur == null){
+        if(head == null){
             // La file est vide
             return null;
-        }
-        res = this.head.valeur;
-        this.head = this.head.next;
+        }else{
 
-        // Si après cela, la file devient vide
-        if (this.head == null) {
-            this.tail = null;
+            res = this.head.valeur;
+            this.head = this.head.next;
+
+            // Si après cela, la file devient vide
+            if (this.head == null) {
+                this.tail = null;
+            }
+            
+            this.taille -= 1; //  On décrémente la taille de la file.
+
         }
-        
-        this.taille -= 1; //  On décrémente la taille de la file.
 
         return res;
     }
@@ -89,18 +92,29 @@ public class MaFile<T> extends AbstractQueue<T>{
         return false;
     }
     
-    // ------------------------------
+    // Sert a faire les boucle enumerative
     @Override
     public Iterator<T> iterator() {
-        // TODO Auto-generated method stub
-        return null;
+        return new MaFileIterator<>(this);
     }
+
 
     @Override
     public T peek() {
-        // TODO Auto-generated method stub
-        return null;
+        // Si la file est vide, on renvoie null
+        if (this.head == null) {
+            return null;
+        }
+
+        // Sinon, on renvoie simplement la valeur du premier élément
+        return this.head.valeur;
     }
+
+    public Node<T> peekNode() {
+        return this.head;
+    }
+    
+
     @Override
     public int size() {
         // TODO Auto-generated method stub
