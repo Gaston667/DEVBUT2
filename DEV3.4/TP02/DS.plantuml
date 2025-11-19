@@ -1,11 +1,62 @@
 @startuml Diagram_Sequence
-    autonumber
+autonumber
 
-    participant "Pape14: VueJardin" as pape
-    participant "P0: Parcelle" as p0
-    participant "P1: Parcelle" as P1
+actor "Papé14 : VueJardin" as pape
+participant "VueJardin" as vue
+participant "P0 : Parcelle principale" as p0
+participant "P1 : Parcelle" as p1
+participant "P2 : Parcelle" as p2
+participant "P3 : Parcelle" as p3
 
-    pape -> p0 : getSprint()
-    pape <-- p0 : v 
+' 1. Papé14 visionne la parcelle initiale
+pape -> vue : setParcelleVisible(p0)
+
+' 2. Il voit que la parcelle P0 est coupée verticalement
+vue -> p0 : getSplit()
+p0 --> vue : Orientation = V
+
+' 3. Il sélectionne et navigue vers la parcelle droite
+vue -> p0 : getFirst()
+p0 --> vue : retourne P1
+vue -> vue : setParcelleVisible(p1)
+
+' 4. Il voit que P1 est aussi coupée verticalement
+vue -> p1 : getSplit()
+p1 --> vue : Orientation = V
+
+' 5. Il sélectionne la partie droite
+vue -> p1 : getFirst()
+p1 --> vue : retourne P2
+vue -> vue : setParcelleVisible(p2)
+
+' 6. P2 n’est pas découpée = il la partage en 2 verticalement
+vue -> p2 : split(V)
+p2 --> p2 : crée deux sous-parcelles (P3, P4)
+
+' 7. Il change d’avis = réunit les sous-parcelles
+vue -> p2 : reset()
+p2 --> p2 : supprime P3 et P4
+
+' 8. Il la partage à nouveau en 2 horizontalement
+vue -> p2 : split(H)
+p2 --> p2 : crée deux sous-parcelles horizontales
+
+' 9. Il revient à la parcelle initiale
+vue -> vue : setParcelleVisible(p0)
+
+' 10. Il sélectionne la parcelle gauche
+vue -> p0 : getFirst()
+p0 --> vue : retourne P1
+vue -> vue : setParcelleVisible(p1)
+
+' 11. Il voit que P1 contient de la romaine
+vue -> p1 : getLegume()
+p1 --> vue : ROMAINE
+
+' 12. Il enlève la romaine
+vue -> p1 : setLegume(null)
+
+' 13. Il ajoute des épinards
+vue -> p1 : setLegume(EPINARD)
 
 @enduml
