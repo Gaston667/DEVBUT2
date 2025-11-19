@@ -1,18 +1,11 @@
 @startuml Diagram_Sequence
-    object "Melun: Station" as melun
-    object "Gare De Lyon: Station" as gdl
-    object "Maison Alfort: Station" as ma
-    object "Vert De Maison: Sation" as vdm
-    object "Melun > Gare De Lyon : Liaison" as mgld
-    object "Gare De Lyon > Maison Alfort: Liaison" as gdlma
-    object "Maison Alfort > Vert De Maison : Liaison" as mavdm
-    object "R : Ligne" as R
-    object "D : Ligne" as D
-    object "Ligne R : Parcours Simple" as psmgdl
-    object "Ligne D : Parcours Simple" as psgdlvdm
-    object "Melun vert de maison : Parcours Compliqué" as pamvdm
+    autonumber
 
-    
+    participant "Pape14: VueJardin" as pape
+    participant "P0: Parcelle" as p0
+    participant "P1: Parcelle" as P1
 
+    pape -> p0 : getSprint()
+    pape <-- p0 : v 
 
 @enduml
