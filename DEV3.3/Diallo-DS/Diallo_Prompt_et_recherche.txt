@@ -1,0 +1,305 @@
+
+
+Prompt 1:
+    Q1 Frontière EF/ENF dépendante du contexte
+    Considérez la fonctionnalité « envoyer une notification push au mobile de l’utilisateur lorsque son
+    mot de passe est modifié ».
+    Tâches :
+    (a) Montrez, en construisant deux contextes applicatifs très différents, comment cette même ca-
+    pacité peut être considérée comme EF dans un cas et comme ENF dans l’autre.
+    (b) Pour chaque contexte, rédigez la (ou les) exigence(s) correspondante(s) avec un niveau de
+    détail suffisant pour être testable.
+    (c) Discutez l’impact de ce choix de classification sur l’organisation du backlog (User Stories).
+    Format de réponse attendu :
+    — Q1-a:
+    — Contexte 1: ...
+    — Contexte 2: ...
+    — Q1-b:
+    — Exigence-contexte-1: ...
+    — Exigence-contexte-2: ...
+    — Q1-c: liste à puces : chaque puce = un impact (backlog, etc.)
+
+    Explique moi la question c en quoi l’organisation du backlog peut differ sans repondre a la question
+
+Reponse 1:
+    
+        🔍 Q1-c — Pourquoi le backlog change selon que la capacité est EF ou ENF ?
+        👉 Rappel rapide
+
+        EF (Exigence Fonctionnelle) : décrit ce que le système doit faire. C’est une fonctionnalité visible, testable, 
+        attendue par l’utilisateur.
+
+        ENF (Exigence Non Fonctionnelle) : décrit comment le système doit se comporter (performance, sécurité, disponibilité…).
+        Ce n’est pas une feature visible, mais une contrainte sur la manière d’implémenter d’autres fonctionnalités.
+
+        🧠 Impact sur l’organisation du backlog — explication pédagogique
+        1️. Si la notification push est EF
+
+        ➡️ Elle devient une User Story à part entière.
+        ➡️ On lui attribue une priorité produit, des critères d’acceptation, un effort.
+
+        Exemple d’impact :
+
+        Elle apparaît dans le backlog comme une feature que le PO peut prioriser.
+
+        Elle peut être planifiée dans un sprint dédié.
+
+        On peut la découper (paramétrage, design notification, service push…).
+
+        L’équipe discute sa valeur métier, son ROI, etc.
+
+        Conséquence :
+        La notification push prend de la place dans le backlog comme un élément visible et indépendant.
+
+        2️. Si la notification push est ENF
+
+        ➡️ Elle n’existe pas comme User Story autonome.
+        ➡️ C’est une contrainte technique qui s’applique à d’autres US.
+
+        Exemple d’impact :
+
+        Elle est documentée dans une section “contraintes” ou “définition de Done”.
+
+        Elle impacte toutes les US liées à la sécurité ou au compte utilisateur.
+
+        On ne la priorise pas seule : elle est “incluse” dans les sprints qui touchent le mot de passe.
+
+        Conséquence :
+        Elle modifie la façon de réaliser les US, mais ce n’est pas une tâche “visible” dans le backlog.
+
+        🧩 En résumé
+
+            L’organisation diffère car :
+
+            Quand c’est EF → c’est une User Story :
+
+            visible dans le backlog
+
+            priorisée
+
+            estimée
+
+            planifiable isolément
+
+            testée comme fonctionnalité
+
+            Quand c’est ENF → c’est une contrainte :
+
+            pas forcément de User Story dédiée
+
+            intégrée dans plusieurs autres US
+
+            impacte la Definition of Done ou les critères d’acceptation
+
+            pas priorisée seule
+
+            testée dans le cadre des fonctionnalités associées
+
+
+Prompt2:
+        Q3 Boutique en ligne : gestion automatique des ruptures de stock
+        Considérez une boutique en ligne qui souhaite introduire le processus métier « Gestion automatique
+        des ruptures de stock » : lorsqu’un produit est en rupture, le système doit empêcher toute nouvelle
+        commande, proposer de s’inscrire à une alerte, et déclencher une commande fournisseur.
+        Tâches :
+        (a) Décrivez ce processus métier sous forme de récit structuré (au moins 8 étapes), en précisant
+        clairement le rôle de chaque acteur (Client, Employé logistique, Système).
+        1
+        (b) À partir de ce processus, proposez les modifications à apporter au Diagramme de Classes du
+        Domaine du e-commerce standard (nouvelles classes ou attributs nécessaires).
+        (c) Définissez un scénario de test d’acceptation complet qui vérifie de bout en bout que le besoin
+        métier initial (éviter les commandes sur produits indisponibles tout en capturant la demande)
+        est satisfait.
+
+
+        Explique sans me donné de reponse 
+
+
+ReponseIA:
+
+        Voici une **explication claire de ce que l’on attend dans chaque sous-question**, sans te donner aucune réponse, uniquement **la logique à suivre** pour que tu puisses produire ton propre travail.
+
+        ---
+
+        # 🧩 **Q3 – Ce qu’on attend, expliqué sans donner la réponse**
+
+        ---
+
+        # **Q3-a — Rédiger un récit structuré (processus métier)**
+
+        Ce qu’on attend :
+
+        * Un **récit chronologique**, étape par étape, qui décrit **comment le processus se déroule lorsqu’un produit est en rupture de stock**.
+        * Il doit y avoir **au moins 8 étapes** (en pratique, on arrive facilement à 10–12).
+        * Chaque étape doit mentionner **qui agit** :
+
+        * **Client** : fait des actions visibles (consulter, tenter d’acheter, s’inscrire à une alerte…)
+        * **Système** : vérifie, bloque, envoie une alerte, déclenche des actions automatiques…
+        * **Employé logistique** : reçoit des demandes fournisseurs, gère les réceptions…
+
+        Ce point te demande de **raconter le flux complet** :
+        → Détection rupture → blocage commande → proposition alerte → déclenchement fournisseur → réassort → notification, etc.
+
+        Le correcteur veut vérifier que tu sais **modéliser un processus métier** avec ses acteurs et ses étapes.
+
+        ---
+
+        # **Q3-b — Modifier le Diagramme de Classes du Domaine**
+
+        Ici, tu dois partir du **diagramme de classes e-commerce standard** (Produit, Commande, Client, etc.) et **inventer les extensions nécessaires** pour supporter le processus.
+
+        On attend que tu identifies :
+
+        * **nouvelles classes potentiellement nécessaires**
+        (par ex. pour gérer les alertes, les réapprovisionnements, les notifications…)
+        * **nouveaux attributs logiques**
+        (ex. quantité en stock, seuil, date d’estimation de réapprovisionnement…)
+        * **nouvelles relations**, si besoin
+        (qui est lié à qui ? cardinalités ?)
+
+        L’idée :
+        → Regardes ton récit du point (a), et demandes-toi **quelles informations doivent être mémorisées dans le modèle** pour que le système puisse réaliser toutes les étapes que tu as décrites.
+
+        Tu ne dois pas décrire la technologie, juste le **modèle conceptuel métier**.
+
+        ---
+
+        # **Q3-c — Scénario de test d’acceptation**
+
+        Ce n’est PAS du test technique.
+        C’est un test “métier”, comme un **test BDD** : un seul scénario mais **complet**, de bout en bout.
+
+        L’objectif : vérifier **le besoin métier initial**, qui est double :
+        1️⃣ empêcher les commandes de produits indisponibles
+        2️⃣ capturer la demande (inscription à alerte + commande fournisseur)
+
+        On attend un scénario du style :
+        → Préconditions (produit en rupture, client identifié, etc.)
+        → Actions du client
+        → Comportement du système
+        → Vérifications finales
+
+        Tu dois montrer que ton scénario couvre :
+
+        * l’affichage du produit indisponible
+        * le blocage de l’ajout au panier
+        * la possibilité de s’inscrire
+        * l’enregistrement de l’alerte
+        * le déclenchement fournisseur
+        * l’arrivée du stock
+        * la notification client
+
+        Ton scénario doit être **cohérent avec ton récit** et avec ton **diagramme de classes**.
+
+        ---
+
+        # 🎓 Ce que ton prof cherche à vérifier
+
+        * ta capacité à **décrire un processus métier** (narration + acteurs)
+        * ta capacité à **traduire ce processus en modèle conceptuel** (diagramme de classes)
+        * ta capacité à **définir un test d’acceptation lié au besoin métier**, pas à la technique
+
+        Aucun détail concret ici → tu fais ton propre travail 👌
+
+        Si tu veux, je peux **relire ton récit / ton diagramme / ton scénario** et t’aider à les améliorer sans jamais écrire à ta place.
+
+
+Prompt3: 
+    Complémentarité User Stories / Cas d’utilisation
+    Expliquez de façon argumentée la complémentarité entre User Stories et Cas d’Utilisation dans une
+    démarche réelle de projet :
+    (a) En prenant un exemple concret (au choix : e-commerce, InnovateBox, bibliothèque, etc.),
+    montrez comment une User Story peut donner naissance à plusieurs Cas d’Utilisation.
+    (b) Discutez les risques d’un projet qui n’utiliserait que des User Stories sans Cas d’Utilisation
+    détaillés pour des fonctionnalités complexes.
+    (c) Inversement, discutez les risques d’un projet qui n’utiliserait que des Cas d’Utilisation formels
+    sans backlog de User Stories priorisées.
+    Format de réponse attendu :
+    — Q4-a: liste à puces : 1 story + liste de CU qui en découlent.
+    — Q4-b: paragraphe court.
+    — Q4-c: paragraphe cou
+
+
+    explique sans donner de reponse 
+
+reponse3:
+            Voici une explication claire de ce qu’on attend dans chaque sous-question, sans fournir de réponse rédigée.
+            L’objectif est que tu comprennes la logique pour écrire ta propre version.
+
+            🧩 Q4 — Complémentarité User Stories / Cas d’Utilisation — Explication
+            Q4-a — Montrer comment une User Story peut donner plusieurs Cas d’Utilisation
+
+            Ce qu’on attend :
+
+            Tu choisis un domaine simple (e-commerce, bibliothèque, etc.).
+
+            Tu prends UNE seule User Story (ex : “En tant que… je veux… afin de…”).
+
+            Et tu montres qu’une User Story représente un besoin global, mais qu’en réalité, pour l’implémenter, il faut créer plusieurs Cas d’Utilisation détaillés.
+
+            👉 La logique à suivre :
+
+            La User Story décrit ce que l’utilisateur veut atteindre.
+
+            Les Cas d’Utilisation décrivent comment le système va s’y prendre, étape par étape, pour couvrir toutes les situations (cas nominal, alternatifs, exceptions…).
+
+            Une seule Story peut “cacher” plusieurs interactions complexes.
+
+            Format attendu :
+
+            Une liste à puces avec :
+
+            Ta User Story
+
+            Une liste des Cas d’Utilisation qui en découlent
+
+            Mais on ne te demande pas d’écrire les CU, juste de les nommer.
+
+            Q4-b — Les risques si un projet n’utilise que des User Stories
+
+            Ici tu dois expliquer que :
+
+            Les User Stories sont délibérément courtes, centrées sur la valeur, sans détails.
+
+            Donc un projet complexe qui se limite aux Stories peut manquer :
+
+            de précision
+
+            de gestion des exceptions
+
+            de cohérence fonctionnelle
+
+            de compréhension globale du comportement système
+
+            👉 Il faut rédiger un petit paragraphe qui dit :
+            → “Sans Cas d’Utilisation, on risque X, Y, Z…”
+            → suivi d’une justification logique.
+
+            L’idée = montrer que les US seules peuvent devenir trop superficielles.
+
+            Q4-c — Les risques si un projet n’utilise que des Cas d’Utilisation
+
+            Ici, tu exploites l’idée inverse :
+
+            Les Cas d’Utilisation donnent beaucoup de détails, mais...
+
+            Ils ne parlent pas de valeur, priorité, business, planification agile, etc.
+
+            👉 Le risque est :
+
+            d’avoir un énorme document détaillé mais sans gestion de priorité
+
+            d’être lent, bureaucratique
+
+            de perdre l’agilité
+
+            de ne pas savoir quoi développer en premier
+
+            Tu rédiges un court paragraphe pour dire que :
+            → “Sans User Stories priorisées, le projet perd en agilité, en valeur, et en pilotage.”
+
+            On veut voir que tu sais :
+            US = vision, valeur, priorité
+            CU = précision, exhaustivité, scénarios détaillés
+
+    

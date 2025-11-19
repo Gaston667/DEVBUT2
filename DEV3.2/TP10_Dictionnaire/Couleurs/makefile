@@ -30,10 +30,10 @@ $(BIN):
 $(DOC):
 	@mkdir -p $(DOC)
 
-$(BIN)/$(PKG_PATH)/modelCouleur.class: $(SRC)/$(PKG_PATH)/ListenerFermeture.java | $(BIN)
+$(BIN)/$(PKG_PATH)/modelCouleur.class: $(SRC)/$(PKG_PATH)/modelCouleur.java | $(BIN)
 	@$(JAVAC) -d $(BIN) -cp "$(LIB)$(SEP)$(BIN)" $<
 
-$(BIN)/$(PKG_PATH)/ErrorManager.class: $(SRC)/$(PKG_PATH)/ErrorManager.java | $(BIN)
+$(BIN)/$(PKG_PATH)/VueCouleur.class: $(SRC)/$(PKG_PATH)/ErrorManager.java | $(BIN)
 	@$(JAVAC) -d $(BIN) -cp "$(LIB)" $<
 
 $(BIN)/$(PKG_PATH)/DBManager.class: $(SRC)/$(PKG_PATH)/DBManager.java $(BIN)/$(PKG_PATH)/ErrorManager.class | $(BIN)

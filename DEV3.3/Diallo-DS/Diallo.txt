@@ -1,0 +1,155 @@
+Nom : Diallo
+Prénom : Algassimou Pellel
+Groupe : 4
+
+Controle BUT2 R3.03: Sujet 4 (2025-2026)
+
+Reponse aux Question
+
+Q1 Frontière EF/ENF dépendante du contexte:
+
+    Q1-a:
+            Contexte 1 -> La notification est la finalité -> EF
+                On cherche le contexte où l’utilisateur veut explicitement recevoir une notification quand son mot de passe change.
+                
+                Exemple un gestionnaire de mot de passe. Dans ce type dapplication, la sécurité et l’alerte immédiate 
+                sont au coeur du service. L’utilisateur attend d’être informé en temps réel dès qu’un changement 
+                sensible a lieu. Dans ce cas, la notification push est une fonctionnalité principale, 
+                donc une exigence fonctionnelle (EF).
+                
+            Contexte 2 -> La notification est la finalité -> ENF
+                Ici, l’utilisateur ne demande pas une notification 
+                son besoin principal est de changer son mot de passe, et la notification n’est qu’une information.
+
+                Exemple un Réseau social. Dans ce type dapplication la fonctionnalité principale est simplement de permettre
+                à l’utilisateur de modifier son mot de passe. La notification n’est pas une action demandée par l’utilisateur, 
+                mais une mesure de sécurité automatique.
+                Ici, elle est considérée comme une exigence non-fonctionnelle (ENF).
+    Q1-b:
+        Exigence – Contexte 1 -> EF
+
+            Le système doit envoyer une notification push au mobile de l’utilisateur immédiatement (moins de 5 s) 
+            lorsqu’un changement de mot de passe est effectué.
+
+        Exigence - Contexte 2 -> ENF
+
+            Lorsqu’un mot de passe est modifié, le système doit envoyer une notification push dans un délai 
+            inférieur à 30 s pour informer l’utilisateur d’une activité potentiellement suspecte.
+
+    Q1-c:
+
+        Exigence-contexte-1: Dans le Contexte 1, la notification devient une User Story à part entière elle apparaîtra dans les premières priorités
+        du backlog (haute valeur métier).
+
+        Exigence-contexte-2: Dans le Contexte 2, la notification est un critère d’acceptation de la User Story “Modifier son mot de passe”, 
+        non une story indépendante.
+
+----------------
+
+Q2 Refonte d’un backlog non INVEST:
+
+    Q2-a :
+        US1 : “tableau de bord complet”
+            I : dépend d’autres fonctions (trop large).
+            N : pas négociable, car “complet” n’a pas de sens clair.
+            V : valeur floue, on ne sait pas ce que l’utilisateur veut vraiment.
+            E : impossible à estimer car trop vague.
+            S : trop grosse (Epic).
+            T : pas testable "complet" n’a pas de critère mesurable.
+
+        US2 : “interface moderne”
+            I : dépend de tout le design de l’app.
+            N : “moderne” n’est pas négociable (pas clair).
+            V : valeur flou (“envie de l’utiliser”).
+            E : impossible à estimer (aucune action concrète).
+            S : trop large (toute l’IHM).
+            T : pas testable car aucun critère objectif.
+
+        US3 : “gérer tout le système afin de contrôler la plateforme”
+            I : dépend de toutes les autres stories.
+            N : pas négociable trop vague.
+            V : valeur floue (contrôler quoi ?).
+            E : inestimable car trop large.
+            S : C'est une Epic.
+            T : pas testable on parle de “tout le système” je pense que c'est non mesurable.
+    
+    Q2-b: 
+        US-1 : En tant qu’utilisateur, je veux voir la liste de mes tâches afin de connaître ce qu’il me reste à faire.
+        US-2 : En tant qu’utilisateur, je veux filtrer mes tâches par statut avec ce format "à faire, en cours, terminé" afin de m’organiser plus facilement.
+        US-3 : En tant qu’utilisateur, je veux ajouter une nouvelle tâche avec un titre et une description afin de planifier mon travail.
+        US-4 : En tant qu’utilisateur, je veux modifier le titre ou la description d’une tâche afin de corriger ou mettre à jour mes informations.
+        US-5 : En tant qu’administrateur, je veux consulter la liste des utilisateurs afin de gérer les comptes.
+        US-6 : En tant qu’administrateur, je veux désactiver un utilisateur afin d’empêcher l’accès en cas de problème.
+
+    Q3-c:
+        Story US-1:
+            Critère 1 : Lorsque l’utilisateur se connecte, la liste de ses tâches apparaît avec leurs titres visibles.
+            Critère 2 : Si l’utilisateur n’a aucune tâche, un message “Aucune tâche” s’affiche.
+
+        Story US-2:
+            Critère 1 : Si l’utilisateur saisit un titre et valide, la tâche apparaît immédiatement dans la liste.
+            Critère 2 : Si le titre est vide, un message d’erreur s’affiche et la tâche n’est pas créée.
+
+
+Q3 Boutique en ligne : gestion automatique des ruptures de stock:
+
+    Q3-a:
+        
+        1. Client consulte la fiche d’un produit et tente de l’ajouter à son panier.
+        2. Système vérifie automatiquement le niveau de stock du produit.
+        3. Système détecte que le stock est égal à zéro.
+        4. Système bloque l’ajout au panier et affiche un message “Produit indisponible”.
+        5. Système propose au Client de s’inscrire pour recevoir une alerte de retour en stock.
+        6. Client saisit son email et valide l’inscription à l’alerte.
+        7. Système enregistre la demande d’alerte dans une liste d’attente.
+        8. Système notifie automatiquement l’Employé logistique qu’un produit est en rupture.
+        9. Employé logistique déclenche ou valide une commande fournisseur.
+        10.Système confirme la création de la commande fournisseur et met le produit en “réapprovisionnement”.
+
+    Q3-b: 
+        Nouvelle classe : AlerteStock
+            attributs : emailClient, dateInscription
+            associations : Produit 1 -- 0..* AlertesStock
+
+        Nouvel attribut dans Produit :
+            stock 
+            statutRéapprovisionnement
+
+        Nouvelle classe : CommandeFournisseur
+            attributs : dateCommande, quantité, statut
+            associations : Produit 1 -- 0..* CommandesFournisseur
+
+        Classe EmployéLogistique
+            association : crée / valide CommandeFournisseur
+
+    Q3-c:
+        Given: un produit dont le stock est égal à zéro, et un client qui consulte sa fiche,
+        When: le client tente de l’ajouter au panier et s’inscrit à l’alerte de retour en stock,
+        Then: le système doit bloquer la commande, enregistrer l’alerte et créer (ou déclencher) une commande fournisseur pour réapprovisionner le produit.
+
+
+Q4 Complémentarité User Stories / Cas d’utilisation
+
+    Q4-a:
+        User Story = US : « En tant que client, je veux pouvoir passer une commande afin d’acheter un produit. »
+        Cas d’utilisation qui en découlent :
+            - CU1 : Consulter un produit
+            - CU2 : Ajouter un produit au panier
+            - CU3 : Modifier les quantités dans le panier
+            - CU4 : S’authentifier ou créer un compte
+            - CU5 : Valider le panier
+            - CU6 : Saisir les informations de livraison et paiement
+            - CU7 : Payer la commande
+            - CU8 : Recevoir la confirmation de commande
+
+    Q4-b: 
+        N’utiliser que des User Stories crée un risque d’ambiguïté pour les fonctionnalités complexes : les stories restent courtes, 
+        ne décrivent pas les scénarios alternatifs ni les erreurs possibles. L’équipe peut mal interpréter une story, oublier des cas importants, 
+        ou implémenter une solution incomplète. Pour les parcours complexes (paiement, authentification, sécurité), 
+        l’absence de Cas d’Utilisation détaillés peut mener à des oublis, des bugs et une mauvaise expérience utilisateur.
+
+    Q4-c: 
+        N’utiliser que des Cas d’Utilisation aboutit à un document lourd, difficile à prioriser et trop technique pour la vision produit. 
+        Sans backlog de User Stories, il manque la notion de valeur métier et de priorisation : l’équipe ne sait pas quelles fonctionnalités livrer d’abord. 
+        Le projet peut avancer dans le mauvais ordre, perdre du temps et ne pas répondre correctement aux besoins réels du client. 
+        Les Cas d’Utilisation seuls ne guident pas la stratégie produit.
