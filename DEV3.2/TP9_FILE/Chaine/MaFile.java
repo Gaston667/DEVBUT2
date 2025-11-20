@@ -60,8 +60,8 @@ public class MaFile<T> extends AbstractQueue<T>{
         /*
          * Rappel : poll retire un élément à la structure de données.
          *     Si la file est vide on renvoie null
-         *     sinon on recupere la valeur du node en tete et on met à jour head.
-         *     Si après cela, la file devient vide on met a jour head et tail
+         *     sinon on recupere la valeur du node en tete
+         *     sinon, on renvoie le noeud au debut de la file (head) et on met à jour head.
          *     On décrémente la taille de la file.
          */
         T res;
