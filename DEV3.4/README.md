@@ -38,7 +38,7 @@ La commande git subtree permet d’extraire uniquement le contenu d’un dossier
 
 Pour envoyer uniquement le contenu du dossier DEV3.4 vers la branche main du dépôt du professeur :
 
-    git subtree push --prefix=DEV3.4 cpoo main
+    git subtree push --prefix=DEV3.4 prof main
 
 ---
 

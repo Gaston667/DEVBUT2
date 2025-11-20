@@ -4,8 +4,6 @@ public class Repertoires {
     
     public static void main(String[] args) {
 
-        
-
         // Defense
         if (args.length != 1) {
             System.err.println("");
@@ -18,6 +16,7 @@ public class Repertoires {
          if (repertoire.exists()) {
             if (repertoire.isDirectory()) {
                 ArbreRepertoire arbre = new ArbreRepertoire(repertoire);
+                arbre.afficherArbre();
             }else{
                 System.err.println(" " + arg + " n'est pas un repertoire");
             }
