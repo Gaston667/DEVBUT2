@@ -6,7 +6,7 @@ public class Repertoires {
 
         // Defense
         if (args.length != 1) {
-            System.err.println("");
+            System.err.println("Il faut un repertoire");
         }
         
         // Je recupère l'entrer de l'utilisateur 

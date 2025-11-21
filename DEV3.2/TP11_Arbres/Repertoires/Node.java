@@ -2,33 +2,29 @@
 import java.io.File;
 
 public class Node {
-    private File valeur;
-    private Node[] fils;
-    public Node(File f){
-        this.valeur = f;
-        if (f.isDirectory()) {
-            File[] listeFiles = f.listFiles();
-            if (listeFiles != null) {
-                this.fils = new Node[listeFiles.length];
-                for (int i = 0; i < listeFiles.length; i++) {
-                    // Créer un nouveau nœud enfant pour chaque fichier/dossier
-                    Node enfant = new Node(listeFiles[i]);
-                    // Ajouter l'enfant au tableau des fils
-                    this.fils[i] = enfant;
-                }
-            }else{
-                this.fils = null; // Pas de fils si le répertoire est vide
-            }
-        }else{
-            this.fils = null; // Pas de fils si c'est un fichier
-        }
+    private int valeur;
+    private Node abrG;
+    private Node abrD;
+    public Node(int v){
+        this.abrG = null;
+        this.abrD = null;
+        this.valeur = v;
     }
 
-    public File getvaleur(){
+    public void ajouter_un_enfant(Node courant, Node G, Node D){
+        courant.abrD = D;
+        courant.abrG = G;
+    }
+
+    public int getvaleur(){
         return this.valeur;
     }
 
-    public Node[] getfils(){
-        return this.fils;
+    public Node getSg(){
+        return this.abrG;
+    }
+
+    public Node getSd(){
+        return this.abrD;
     }
 }
