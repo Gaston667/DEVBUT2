@@ -1,32 +1,36 @@
-
-import java.io.File;
-
 public class Node {
-    private char valeur;
+    private String valeur;
     private Node filsGauche;
     private Node filsDroit;
 
-    public Node(char v, Node g, Node d){
+    public Node(String valeur){
         this.valeur = valeur;
-        this.filsGauche = g;
-        this.filsDroit = d;
+        this.filsGauche = null;
+        this.filsDroit = null;
     }
 
-    public Node(int v, Node g, Node d){
-        this.valeur = valeur;
-        this.filsGauche = g;
-        this.filsDroit = d;
+    public boolean isOperateur(){
+        return this.valeur.equals("+") || this.valeur.equals("-") || 
+               this.valeur.equals("x") || this.valeur.equals("/");
     }
 
-    public Node getFilsDroit() {
-        return filsDroit;
+    public void setFilsGauche(Node node){
+        this.filsGauche = node;
     }
 
-    public Node getFilsGauche() {
-       return filsGauche;
+    public void setFilsDroit(Node node){
+        this.filsDroit = node;
     }
 
-    public char getValeur() {
-       return valeur;
+    public Node getFilsGauche(){
+        return this.filsGauche;
+    }
+
+    public Node getFilsDroit(){
+        return this.filsDroit;
+    }
+
+    public String getValeur() {
+        return this.valeur;
     }
 }
