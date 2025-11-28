@@ -1,0 +1,9 @@
+@startuml Diagram_Objet
+    object "FormesSimple <>" as melun
+    
+    
+
+
+@enduml
+    
+
