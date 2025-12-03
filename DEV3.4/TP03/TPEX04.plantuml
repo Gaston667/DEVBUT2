@@ -1,4 +1,6 @@
 @startuml Diagram_Objet
+    object "FormesSimple <>" as fs
+    object "FormesCompliqué <>" as fc
     object "FormesSimple <>" as melun
     
     
