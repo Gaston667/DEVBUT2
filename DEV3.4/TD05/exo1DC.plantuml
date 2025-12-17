@@ -1,0 +1,106 @@
+
+@startuml
+scale 1.5
+'==================================
+' UML de l'interface boison 
+'==================================
+interface "Boisson"{
+    +getCost(): double
+    +getIngredients(): String
+}
+
+
+'==================================
+'UMl de la classe Expresso qui implementes  l'interface boisson
+'==================================
+class "Expresso" {
+    'String data pour les attribt
+    +getCost(): double
+    +getIngredients(): String
+}
+Expresso ..|> Boisson
+
+
+
+'==================================
+' UML de la classe abstaite BoissonEtPlus
+'==================================
+abstract class BoissonEtPlus {
+    -Boisson aDecorer
+    +BoissonEtPlus(Boisson b):BoissonEtPlus
+    +getCost(): double
+    +getIngredients(): String
+}
+BoissonEtPlus --> Boisson
+
+
+'==================================
+'Decoration: la  classe AvecLait qui herite de Boisson et Plus
+'==================================
+class AvecLait{
+    +AvecLait(Boisson b): AvecLait
+    +getCost(): double
+    +getIngredients(): String
+}
+AvecLait --|> BoissonEtPlus
+
+'
+'Decoration la classe Double qui herite de Boisson
+'
+
+class Double{
+    +Double(Boisson b): Double
+    +getCost(): double
+    +getIngredients(): String
+}
+Double --|> BoissonEtPlus
+
+class Thé{
+    +Thé(Boisson b): Thé
+    +getCost(): double
+    +getIngredients(): String
+}
+Thé ..|> Boisson
+
+class AvecGoutte{
+    +AvecGoutte(Boisson b): Thé
+    +getCost(): double
+    +getIngredients(): String
+}
+AvecGoutte --|> BoissonEtPlus
+
+
+'together {
+'class "Station"
+'class "Liaison"
+'}
+
+
+
+'together {
+'abstract class "Parcours"
+'class "Parcours Simple"
+'class "Parcours Complexe"
+'}
+
+'Station "1\n-debut" <-- Liaison
+'Station "1\n-fin" <-- Liaison
+'Ligne <-- Liaison
+
+'Ligne *-- Liaison
+
+'Station "1\n-debut" <-- Parcours
+'Station "1\n-fin" <-- Parcours
+
+'Parcours <|-- "Parcours Simple"
+'Ligne    <-- "Parcours Simple"
+'Liaison --* "Parcours Simple"
+'note right on link #blue
+'Liaisons de la meme ligne
+'qui se suivent
+'end note
+
+'Parcours <|-- "Parcours Complexe"
+'"Parcours Simple" --* "Parcours Complexe"
+
+@enduml

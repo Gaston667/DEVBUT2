@@ -1,0 +1,9 @@
+@startuml
+'Diagrame Objet Dessiner un diagramme objet pour les boissons suivantes : 
+'thé au lait, double expresso corrigé, expresso avec deux doses de gouttes, une commande de deux espressi.
+
+object "mon_thé : Thé"
+Object "mon_expresso : "
+
+@enduml
+
