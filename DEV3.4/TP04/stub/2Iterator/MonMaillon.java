@@ -6,22 +6,27 @@
 */
 public class MonMaillon {
 
+    private Base base;
+    private MonMaillon next;
+
     //Le constructeur de base retourne un brin à une base;
     public MonMaillon(Base b){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        this.base = b;
+        this.next = null;
     }
 
     // Le constructeur évolué ajoute une base à un brin.
     public MonMaillon(Base b, MonMaillon l){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        this.base = b;
+        this.next = l;
     }
 
     public Base getBase(){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        return this.base;
     }
 
     public MonMaillon getSuiteMaillon(){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        return this.next;
     }
     
 }

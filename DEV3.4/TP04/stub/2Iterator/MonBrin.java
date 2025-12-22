@@ -1,5 +1,4 @@
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 /** 
     MonBrin code un brin d'ADN sous forme de liste simplement chaînée.
 
@@ -17,13 +16,14 @@ https://stackoverflow.com/questions/20790770/why-cant-i-assign-a-raw-type-to-a-p
 */
 public class MonBrin implements Iterable<Base>{
 
+    private MonMaillon racine;
 
     public MonBrin(MonMaillon p){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        this.racine = p;
     }
 
     public MonMaillon getDebut(){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        return this.racine;
     }
            
     /** Pour naviguer? 
@@ -32,6 +32,6 @@ public class MonBrin implements Iterable<Base>{
     **/
     @Override
     public Iterator<Base> iterator() {
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        return new MonBrinIterator(this.racine);
     }
 }

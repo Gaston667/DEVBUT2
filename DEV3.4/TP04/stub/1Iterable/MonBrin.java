@@ -1,4 +1,3 @@
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 /** 
@@ -42,8 +41,9 @@ public class MonBrin implements Iterator<Base>{
             throw new NoSuchElementException();
         }
 
-        /* imlementer diallo */
-        this.
+        Base current = index.getBase();
+        this.index = index.getSuiteMaillon();
+        return current;
     }
 
 }

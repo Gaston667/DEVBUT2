@@ -9,8 +9,10 @@ gère la navigation dans un Brin d'ADN
 */
 public class MonBrinIterator implements Iterator<Base> {
     
+    private MonMaillon current;
+    
     public MonBrinIterator(MonMaillon m){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        this.current = m;
     }
     
     /** Pour naviguer? 
@@ -19,12 +21,17 @@ public class MonBrinIterator implements Iterator<Base> {
     **/
     @Override
     public boolean hasNext(){
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        return this.current != null;
     }
 
     @Override
     public Base next() {
-        throw new UnsupportedOperationException("cette méthode n'est pas implémentée");
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
+        Base b = current.getBase();
+        current = current.getSuiteMaillon();
+        return b;
     }
  
 }
