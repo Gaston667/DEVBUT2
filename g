@@ -144,6 +144,25 @@ function add_remote() {
     echo "Remote ajouté : $REMOTE_NAME"
 }
 
+# Supprime un dépôt distant (remote)
+function remove_remote() {
+    se_placer_dans_repertoire
+    local REMOTE_NAME="$2"
+
+    if [[ -z "$REMOTE_NAME" ]]; then
+        echo "Usage : g rr <nom_remote>"
+        exit 1
+    fi
+
+    if ! git remote | grep -q "^$REMOTE_NAME$"; then
+        echo "Erreur : le remote '$REMOTE_NAME' n'existe pas."
+        exit 1
+    fi
+
+    git remote remove "$REMOTE_NAME"
+    echo "Remote supprimé : $REMOTE_NAME"
+}
+
 
 ###############################################################
 #                  SYNCHRONISATION INTELLIGENTE              #
@@ -294,9 +313,10 @@ function show_menu() {
     echo "3) Synchronisation automatique"
     echo "4) Synchronisation complète"
     echo "5) Ajouter un remote"
-    echo "6) Lister les remotes"
-    echo "7) Migration forge → GitHub"
-    echo "8) Quitter"
+    echo "6) Supprimer un remote"
+    echo "7) Lister les remotes"
+    echo "8) Migration forge → GitHub"
+    echo "9) Quitter"
     echo "===================================="
 
     read -p "Choix : " CHOICE
@@ -307,9 +327,10 @@ function show_menu() {
         3) sync_auto ;;
         4) sync_all_auto ;;
         5) read -p "Nom : " R; read -p "URL : " U; add_remote "" "$R" "$U" ;;
-        6) list_remotes ;;
-        7) read -p "Source : " S; read -p "Destination : " D; migrate_repo "" "$S" "$D" ;;
-        8) exit 0 ;;
+        6) read -p "Nom : " R; remove_remote "" "$R" ;;
+        7) list_remotes ;;
+        8) read -p "Source : " S; read -p "Destination : " D; migrate_repo "" "$S" "$D" ;;
+        9) exit 0 ;;
         *) echo "Choix invalide." ;;
     esac
 }
@@ -329,7 +350,20 @@ function commit_push() {
 
     git add .
     git commit -m "$COMMIT_MSG"
-    git push
+    local PUSH_SPEC
+    if [[ -n "$REPO_DIR" ]]; then
+        PUSH_SPEC="$4"
+    else
+        PUSH_SPEC="$3"
+    fi
+    if [[ -z "$PUSH_SPEC" ]]; then
+        git push origin HEAD
+    elif [[ "$PUSH_SPEC" == "both" ]]; then
+        git push origin HEAD
+        git push github HEAD
+    else
+        git push "$PUSH_SPEC" HEAD
+    fi
 }
 
 function pull() {
@@ -352,10 +386,11 @@ function show_help() {
     echo "Usage : $0 <option> [dossier_git] [arguments...]"
     echo ""
     echo "Options disponibles :"
-    echo "  cp            Commit + Push"
+    echo "  cp            Commit + Push "
     echo "  u             Pull"
     echo "  s             Status"
     echo "  ra            Ajouter un remote"
+    echo "  rr            Suprimer un remote"
     echo "  rl            Lister les remotes"
     echo "  syncauto      Synchronisation automatique"
     echo "  syncallauto   Synchronisation complète"
@@ -401,7 +436,7 @@ function enable_credentials() {
 OPTION="$1"
 CURRENT_DIR=$(pwd)
 
-if [[ $# -gt 2 ]]; then
+if [[ -n "$2" && -d "$2/.git" ]]; then
     REPO_DIR="$2"
     COMMIT_MSG="$3"
 else
@@ -416,10 +451,11 @@ fi
 ###############################################################
 
 case "$OPTION" in
-    cp) commit_push ;;
+    cp) commit_push "$@" ;;
     u) pull ;;
     s) git_status ;;
     ra) add_remote "$@" ;;
+    rr) remove_remote "$@" ;;
     rl) list_remotes ;;
     syncauto) sync_auto "$@" ;;
     syncallauto) sync_all_auto "$@" ;;
